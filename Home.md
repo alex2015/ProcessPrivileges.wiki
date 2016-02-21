@@ -138,3 +138,28 @@ internal static class ProcessPrivilegesExample
     }
 }
 ```
+
+```C#
+ChangeNotify         => Enabled
+Security             => Disabled
+Backup               => Disabled
+Restore              => Disabled
+SystemTime           => Disabled
+Shutdown             => Enabled
+RemoteShutdown       => Disabled
+TakeOwnership        => Disabled
+Debug                => Enabled
+SystemEnvironment    => Disabled
+SystemProfile        => Disabled
+ProfileSingleProcess => Disabled
+IncreaseBasePriority => Disabled
+LoadDriver           => Enabled
+CreatePagefile       => Disabled
+IncreaseQuota        => Enabled
+Undock               => Enabled
+ManageVolume         => Disabled
+Impersonate          => Enabled
+CreateGlobal         => Enabled
+
+TakeOwnership        => Enabled (PrivilegeModified)
+```
