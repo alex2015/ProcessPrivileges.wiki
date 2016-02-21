@@ -163,3 +163,44 @@ CreateGlobal         => Enabled
 
 TakeOwnership        => Enabled (PrivilegeModified)
 ```
+
+**Example 3: Reusing an Access Token Handle**
+
+```C#
+using System;
+using System.Diagnostics;
+using ProcessPrivileges;
+
+internal static class ReusingAccessTokenHandleExample
+{
+    public static void Main()
+    {
+        // Access token handle reused within the using block.
+        using (AccessTokenHandle accessTokenHandle =
+            Process.GetCurrentProcess().GetAccessTokenHandle(
+                TokenAccessRights.AdjustPrivileges | TokenAccessRights.Query))
+        {
+            // Enable privileges using the same access token handle.
+            AdjustPrivilegeResult backupResult = accessTokenHandle.EnablePrivilege(Privilege.Backup);
+            AdjustPrivilegeResult restoreResult = accessTokenHandle.EnablePrivilege(Privilege.Restore);
+
+            Console.WriteLine(
+                "{0} => {1} ({2})",
+                Privilege.Backup,
+                accessTokenHandle.GetPrivilegeState(Privilege.Backup),
+                backupResult);
+
+            Console.WriteLine(
+                "{0} => {1} ({2})",
+                Privilege.Restore,
+                accessTokenHandle.GetPrivilegeState(Privilege.Restore),
+                restoreResult);
+        }
+    }
+}
+```
+
+```C#
+Backup => Enabled (PrivilegeModified)
+Restore => Enabled (PrivilegeModified)
+```
