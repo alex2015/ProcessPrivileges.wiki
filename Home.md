@@ -204,3 +204,44 @@ internal static class ReusingAccessTokenHandleExample
 Backup => Enabled (PrivilegeModified)
 Restore => Enabled (PrivilegeModified)
 ```
+
+**Privileges**
+
+Privileges
+
+Privilege 	Constant 	Enum 	Description 	Support Baseline
+SeAssignPrimaryTokenPrivilege 	SE_ASSIGNPRIMARYTOKEN_NAME 	Privilege.AssignPrimaryToken 	Replace a process-level token. 	Windows 2000
+SeAuditPrivilege 	SE_AUDIT_NAME 	Privilege.Audit 	Generate security audits. 	Windows 2000
+SeBackupPrivilege 	SE_BACKUP_NAME 	Privilege.Backup 	Back up files and directories. 	Windows 2000
+SeChangeNotifyPrivilege 	SE_CHANGE_NOTIFY_NAME 	Privilege.ChangeNotify 	Bypass traverse checking. 	Windows 2000
+SeCreateGlobalPrivilege 	SE_CREATE_GLOBAL_NAME 	Privilege.CreateGlobal 	Create global objects. 	Windows 2000 SP4, Windows XP SP2
+SeCreatePagefilePrivilege 	SE_CREATE_PAGEFILE_NAME 	Privilege.CreatePageFile 	Create a pagefile. 	Windows 2000
+SeCreatePermanentPrivilege 	SE_CREATE_PERMANENT_NAME 	Privilege.CreatePermanent 	Create permanent shared objects. 	Windows 2000
+SeCreateSymbolicLinkPrivilege 	SE_CREATE_SYMBOLIC_LINK_NAME 	Privilege.CreateSymbolicLink 	Create symbolic links. 	Windows 2000
+SeCreateTokenPrivilege 	SE_CREATE_TOKEN_NAME 	Privilege.CreateToken 	Create a token object. 	Windows 2000
+SeDebugPrivilege 	SE_DEBUG_NAME 	Privilege.Debug 	Debug programs. 	Windows 2000
+SeEnableDelegationPrivilege 	SE_ENABLE_DELEGATION_NAME 	Privilege.EnableDelegation 	Enable computer and user accounts to be trusted for delegation. 	Windows 2000
+SeImpersonatePrivilege 	SE_IMPERSONATE_NAME 	Privilege.Impersonate 	Impersonate a client after authentication. 	Windows 2000 SP4, Windows XP SP2
+SeIncreaseBasePriorityPrivilege 	SE_INC_BASE_PRIORITY_NAME 	Privilege.IncreaseBasePriority 	Increase scheduling priority. 	Windows 2000
+SeIncreaseQuotaPrivilege 	SE_INCREASE_QUOTA_NAME 	Privilege.IncreaseQuota 	Adjust memory quotas for a process. 	Windows 2000
+SeIncreaseWorkingSetPrivilege 	SE_INC_WORKING_SET_NAME 	Privilege.IncreaseWorkingSet 	Increase a process working set. 	Windows 2000
+SeLoadDriverPrivilege 	SE_LOAD_DRIVER_NAME 	Privilege.LoadDriver 	Load and unload device drivers. 	Windows 2000
+SeLockMemoryPrivilege 	SE_LOCK_MEMORY_NAME 	Privilege.LockMemory 	Lock pages in memory. 	Windows 2000
+SeMachineAccountPrivilege 	SE_MACHINE_ACCOUNT_NAME 	Privilege.MachineAccount 	Add workstations to domain. 	Windows 2000
+SeManageVolumePrivilege 	SE_MANAGE_VOLUME_NAME 	Privilege.ManageVolume 	Manage the files on a volume. 	Windows 2000
+SeProfileSingleProcessPrivilege 	SE_PROF_SINGLE_PROCESS_NAME 	Privilege.ProfileSingleProcess 	Profile single process. 	Windows 2000
+SeRelabelPrivilege 	SE_RELABEL_NAME 	Privilege.Relabel 	Modify an object label. 	Windows 2000
+SeRemoteShutdownPrivilege 	SE_REMOTE_SHUTDOWN_NAME 	Privilege.RemoteShutdown 	Force shutdown from a remote system. 	Windows 2000
+SeRestorePrivilege 	SE_RESTORE_NAME 	Privilege.Restore 	Restore files and directories. 	Windows 2000
+SeSecurityPrivilege 	SE_SECURITY_NAME 	Privilege.Security 	Manage auditing and security log. 	Windows 2000
+SeShutdownPrivilege 	SE_SHUTDOWN_NAME 	Privilege.Shutdown 	Shut down the system. 	Windows 2000
+SeSyncAgentPrivilege 	SE_SYNC_AGENT_NAME 	Privilege.SyncAgent 	Synchronize directory service data. 	Windows 2000
+SeSystemEnvironmentPrivilege 	SE_SYSTEM_ENVIRONMENT_NAME 	Privilege.SystemEnvironment 	Modify firmware environment values. 	Windows 2000
+SeSystemProfilePrivilege 	SE_SYSTEM_PROFILE_NAME 	Privilege.SystemProfile 	Profile system performance. 	Windows 2000
+SeSystemtimePrivilege 	SE_SYSTEMTIME_NAME 	Privilege.SystemTime 	Change the system time. 	Windows 2000
+SeTakeOwnershipPrivilege 	SE_TAKE_OWNERSHIP_NAME 	Privilege.TakeOwnership 	Take ownership of files or other objects. 	Windows 2000
+SeTcbPrivilege 	SE_TCB_NAME 	Privilege.TrustedComputerBase 	Act as part of the operating system. 	Windows 2000
+SeTimeZonePrivilege 	SE_TIME_ZONE_NAME 	Privilege.TimeZone 	Change the time zone. 	Windows 2000
+SeTrustedCredManAccessPrivilege 	SE_TRUSTED_CREDMAN_ACCESS_NAME 	Privilege.TrustedCredentialManagerAccess 	Access Credential Manager as a trusted caller. 	Windows 2000
+SeUndockPrivilege 	SE_UNDOCK_NAME 	Privilege.Undock 	Remove computer from docking station. 	Windows 2000
+SeUnsolicitedInputPrivilege 	SE_UNSOLICITED_INPUT_NAME 	Privilege.UnsolicitedInput 	Read unsolicited input from a terminal device. 	Windows 2000 
