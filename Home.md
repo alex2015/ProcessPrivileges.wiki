@@ -32,3 +32,34 @@ Enabling a privilege allows a process to perform system-level actions that it co
 Before enabling a privilege, many potentially dangerous, thoroughly verify that functions or operations in your code actually require them.
 
 It is not normally appropriate to hold privileges that you enable for the lifetime of a process. Use sparingly; enable when needed, disable when not.
+
+**Example 1: Safely Enabling a Privilege**
+
+```C#
+using System;
+using System.Diagnostics;
+using ProcessPrivileges;
+
+internal static class PrivilegeEnablerExample
+{
+    public static void Main()
+    {
+        Process process = Process.GetCurrentProcess();
+
+        using (new PrivilegeEnabler(process, Privilege.TakeOwnership))
+        {
+            // Privilege is enabled within the using block.
+            Console.WriteLine(
+                "{0} => {1}",
+                Privilege.TakeOwnership,
+                process.GetPrivilegeState(Privilege.TakeOwnership));
+        }
+
+        // Privilege is disabled outside the using block.
+        Console.WriteLine(
+            "{0} => {1}",
+            Privilege.TakeOwnership,
+            process.GetPrivilegeState(Privilege.TakeOwnership));
+    }
+}
+```
