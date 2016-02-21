@@ -63,3 +63,78 @@ internal static class PrivilegeEnablerExample
     }
 }
 ```
+```C#
+TakeOwnership => Enabled
+TakeOwnership => Disabled
+```
+
+**Example 2: Using the Extension Methods**
+
+```C#
+using System;
+using System.Diagnostics;
+using System.Linq;
+using ProcessPrivileges;
+
+internal static class ProcessPrivilegesExample
+{
+    public static void Main()
+    {
+        // Get the current process.
+        Process process = Process.GetCurrentProcess();
+
+        // Get the privileges and associated attributes.
+        PrivilegeAndAttributesCollection privileges = process.GetPrivileges();
+
+        int maxPrivilegeLength = privileges.Max(privilege => privilege.Privilege.ToString().Length);
+
+        foreach (PrivilegeAndAttributes privilegeAndAttributes in privileges)
+        {
+            // The privilege.
+            Privilege privilege = privilegeAndAttributes.Privilege;
+
+            // The privilege state.
+            PrivilegeState privilegeState = privilegeAndAttributes.PrivilegeState;
+
+            // Write out the privilege and its state.
+            Console.WriteLine(
+                "{0}{1} => {2}",
+                privilege,
+                GetPadding(privilege.ToString().Length, maxPrivilegeLength),
+                privilegeState);
+        }
+
+        Console.WriteLine();
+
+        // Privileges can only be enabled on a process if they are disabled.
+        if (process.GetPrivilegeState(Privilege.TakeOwnership) == PrivilegeState.Disabled)
+        {
+            // Enable the TakeOwnership privilege on it.
+            AdjustPrivilegeResult result = process.EnablePrivilege(Privilege.TakeOwnership);
+
+            // Get the state of the TakeOwnership privilege.
+            PrivilegeState takeOwnershipState = process.GetPrivilegeState(Privilege.TakeOwnership);
+
+            // Write out the TakeOwnership privilege, its state and the result.
+            Console.WriteLine(
+                "{0}{1} => {2} ({3})",
+                Privilege.TakeOwnership,
+                GetPadding(Privilege.TakeOwnership.ToString().Length, maxPrivilegeLength),
+                takeOwnershipState,
+                result);
+        }
+    }
+
+    private static string GetPadding(int length, int maxLength)
+    {
+        int paddingLength = maxLength - length;
+        char[] padding = new char[paddingLength];
+        for (int i = 0; i < paddingLength; i++)
+        {
+            padding[i] = ' ';
+        }
+
+        return new string(padding);
+    }
+}
+```
